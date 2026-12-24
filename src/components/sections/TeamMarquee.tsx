@@ -4,6 +4,7 @@ import { SectionHead } from "@/components/ui/kit";
 import koheiImg from "@/components/images/web/team-kohei.webp";
 import nickImg from "@/components/images/web/team-nick.webp";
 import rahulImg from "@/components/images/web/team-rahul.webp";
+import shiraishiImg from "@/components/images/web/team-shiraishi.webp";
 import takakoImg from "@/components/images/web/takako.webp";
 import reshuImg from "@/components/images/web/team-reshu.webp";
 import prafulImg from "@/components/images/web/team-praful.webp";
@@ -46,12 +47,13 @@ export default function TeamMarquee() {
   const leadershipImages: Record<string, string | undefined> = {
     ky: koheiImg,
     nn: nickImg,
+    ts: shiraishiImg,
     rr: rahulImg,
     tf: takakoImg,
     rb: reshuImg,
   };
 
-  const leadershipKeys = ["ky", "nn", "tm", "sm", "yy", "rr", "ym", "ks", "ka", "aa", "tf", "rb", "ky2", "mn", "mo", "tk", "km", "ni"];
+  const leadershipKeys = ["ky", "nn", "tm", "sm", "ts", "rr", "yy", "ks", "ka", "aa", "tf", "rb", "ym", "ky2", "mn", "mo", "tk", "km", "ni"];
   const leadershipTeam: TeamMember[] = leadershipKeys.map((key) => ({
     name: t(`teamSection.leadership.${key}.name`),
     role: t(`teamSection.leadership.${key}.role`),

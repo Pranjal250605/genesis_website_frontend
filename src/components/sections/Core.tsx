@@ -9,11 +9,11 @@ import ReskillingImg from "@/components/images/reskilling.png";
 import DroneImg from "@/components/images/web/core-drone.webp";
 
 const capabilities = [
-  { key: 'greenTransformation', thumb: GreenTransImg, icon: Target, clients: "220+", projects: "580+" },
-  { key: 'outsourcing', thumb: OutsourcingImg, icon: BarChart3, clients: "150+", projects: "340+" },
-  { key: 'crypto', thumb: CryptoImg, icon: ShieldCheck, clients: "180+", projects: "420+" },
-  { key: 'reskilling', thumb: ReskillingImg, icon: Clock, clients: "190+", projects: "500+" },
-  { key: 'drone', thumb: DroneImg, icon: Radar, clients: "90+", projects: "210+" },
+  { key: 'greenTransformation', thumb: GreenTransImg, icon: Target, clients: "22+", projects: "58+" },
+  { key: 'outsourcing', thumb: OutsourcingImg, icon: BarChart3, clients: "15+", projects: "34+" },
+  { key: 'crypto', thumb: CryptoImg, icon: ShieldCheck, clients: "18+", projects: "42+" },
+  { key: 'reskilling', thumb: ReskillingImg, icon: Clock, clients: "19+", projects: "50+" },
+  { key: 'drone', thumb: DroneImg, icon: Radar, clients: "9+", projects: "21+" },
 ];
 
 export default function Core() {
