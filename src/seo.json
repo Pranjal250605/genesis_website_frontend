@@ -1,0 +1,72 @@
+{
+  "home": {
+    "path": "/",
+    "ja": { "title": "ジェネシスグループ | Genesis Group", "description": "テクノロジーの未来を切り拓く。イノベーションを繋ぐ：日本から世界へ。" },
+    "en": { "title": "Genesis Group", "description": "We design and deliver solutions that create value for people and organizations." }
+  },
+  "about-us": {
+    "path": "/about-us",
+    "ja": { "title": "会社概要 | ジェネシスグループ", "description": "ジェネシスグループの会社概要。地域を超えて市場、技術、人材を結びつけ、地理的な制約を超えて事業を展開します。" },
+    "en": { "title": "About Us | Genesis Group", "description": "We connect markets, technology, and talent across regions to operate beyond geographical limitations." }
+  },
+  "services": {
+    "path": "/services",
+    "ja": { "title": "事業内容 | ジェネシスグループ", "description": "ジェネシスグループの事業内容。テクノロジー、教育、イノベーションにわたる統合ソリューション — スケールを見据えて設計されています。" },
+    "en": { "title": "Services | Genesis Group", "description": "Integrated solutions across technology, education, and innovation — designed for scale." }
+  },
+  "impact-innovation": {
+    "path": "/impact-innovation",
+    "ja": { "title": "インパクト＆イノベーション | ジェネシスグループ", "description": "学術界と産業界を繋ぎ、テクノロジー、防衛、持続可能な開発にわたる測定可能な進歩を推進するスケーラブルなソリューションを創造します。" },
+    "en": { "title": "Impact and Innovation | Genesis Group", "description": "Bridging academia and industry to create scalable solutions that drive measurable progress across technology, defence, and sustainable development." }
+  },
+  "careers": {
+    "path": "/careers",
+    "ja": { "title": "タレントネットワークに参加 | ジェネシスグループ", "description": "優秀な技術人材との繋がりを常に求めています。CVをお送りいただければ、適切なポジションが開いた際にご連絡いたします。" },
+    "en": { "title": "Join Our Talent Network | Genesis Group", "description": "We are always interested in connecting with strong tech talent. Share your CV and we'll contact you when a suitable role opens." }
+  },
+  "social-initiatives": {
+    "path": "/social-initiatives",
+    "ja": { "title": "社会的取り組み | ジェネシスグループ", "description": "ジェネシスグループの社会的取り組み。技術の進歩と人間の幸福のバランスをとる。インド・日本文化センターもご紹介します。" },
+    "en": { "title": "Social Initiatives | Genesis Group", "description": "Balancing technological progress with human well-being, including the Indo–Japan Culture Center." }
+  },
+  "join-us": {
+    "path": "/join-us",
+    "ja": { "title": "採用情報 | ジェネシスグループ", "description": "私たちはAI、Web3、自律システムの分野で世界クラスのチームを結集しています。可能性の最前線で活躍するあなたからの応募をお待ちしています。" },
+    "en": { "title": "Join Us | Genesis Group", "description": "We're assembling a world-class team across AI, Web3, and autonomous systems." }
+  },
+  "updates": {
+    "path": "/updates",
+    "ja": { "title": "最新情報 | ジェネシスグループ", "description": "ジェネシスグループの最新情報。事業の拡大、パートナーシップ、ブレークスルーをお届けします。" },
+    "en": { "title": "Updates | Genesis Group", "description": "Expansions, partnerships, and breakthroughs from Genesis Group." }
+  },
+  "open-application": {
+    "path": "/open-application",
+    "ja": { "title": "オープンアプリケーション | ジェネシスグループ", "description": "適切なポジションが見つかりませんか？私たちは常に優秀な人材を探しています。あなた自身について、そしてジェネシスにどのように貢献したいかを教えてください。" },
+    "en": { "title": "Open Application | Genesis Group", "description": "Don't see a role that fits? Tell us about yourself and how you'd like to contribute to Genesis." }
+  },
+  "japan-portfolio": {
+    "path": "/japan-portfolio",
+    "ja": { "title": "日本ポートフォリオ | ジェネシスグループ", "description": "ジェネシスグループの日本ポートフォリオ。日本に届ける革新的なAI・テクノロジーソリューション。" },
+    "en": { "title": "Our Japan Portfolio | Genesis Group", "description": "Innovative AI and Tech Solutions brought to Japan." }
+  },
+  "contact-us": {
+    "path": "/contact-us",
+    "ja": { "title": "お問い合わせ | ジェネシスグループ", "description": "コラボレーション、パートナーシップ、ビジネスのお問い合わせ、または私たちの活動に関するご質問 — お気軽にご連絡ください。" },
+    "en": { "title": "Contact Us | Genesis Group", "description": "For collaborations, partnerships, business enquiries, or any questions about our work — we'd love to hear from you." }
+  },
+  "gx-training": {
+    "path": "/gx-training",
+    "ja": { "title": "GX研修 — グリーントランスフォーメーション対応研修 | ジェネシスグループ", "description": "未来志向の人材育成プログラム。10時間で貴社のGX推進を加速します（40万円/人・税別）。" },
+    "en": { "title": "GX Reskilling Support Course | Genesis Group", "description": "A future-oriented human resource development program to accelerate GX across your organization — 10 hours, ¥400,000 per person." }
+  },
+  "gx-brochure": {
+    "path": "/gx-brochure",
+    "ja": { "title": "GX研修パンフレット | ジェネシスグループ", "description": "GX研修（事業展開等リスキリング支援コース）のパンフレットをご覧いただけます。" },
+    "en": { "title": "GX Training Brochure | Genesis Group", "description": "Read the full brochure for the GX Reskilling Support Course." }
+  },
+  "aarc": {
+    "path": "/aarc",
+    "ja": { "title": "AARC 応用AI研究コンソーシアム | ジェネシスグループ", "description": "AARC（Applied AI Research Consortium）は、産業界・学術界・戦略研究分野の知見を結集する国際連携型の協働プラットフォームです。" },
+    "en": { "title": "AARC – Applied AI Research Consortium | Genesis Group", "description": "AARC is an international collaborative platform bringing together industry, academia, and strategic research." }
+  }
+}

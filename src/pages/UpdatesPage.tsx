@@ -16,7 +16,7 @@ interface UpdatesPageProps {
 
 export default function UpdatesPage({ onNavigate: _onNavigate }: UpdatesPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <Updates />
     </div>
   )

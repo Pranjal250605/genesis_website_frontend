@@ -51,7 +51,7 @@
     "subtitle": "Comprehensive solutions engineered to drive <1>digital transformation</1> and competitive advantage",
     "capabilities": {
       "greenTransformation": {
-        "title": "Green transformation",
+        "title": "AI Transformation",
         "tag": "Software · Hardware",
         "desc": "We connect innovative software and hardware solutions with the right markets through precision-driven sales execution and partnership development."
       },
@@ -534,6 +534,7 @@
     "exp_10_plus": "10+ years",
     "availability": "Availability",
     "select_availability": "Select availability",
+    "avail_select": "Select availability",
     "avail_immediate": "Immediate",
     "avail_2_weeks": "2 weeks notice",
     "avail_1_month": "1 month notice",

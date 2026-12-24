@@ -6,7 +6,7 @@ interface JapanPortfolioPageProps {
 
 export default function JapanPortfolioPage({ onNavigate: _onNavigate }: JapanPortfolioPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <JapanPortfolio />
     </div>
   )

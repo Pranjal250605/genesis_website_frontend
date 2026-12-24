@@ -18,7 +18,7 @@ export default function SocialInitiativesPage({
   onNavigate,
 }: SocialInitiativesPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <SocialInitiatives onNavigate={onNavigate} />
     </div>
   )

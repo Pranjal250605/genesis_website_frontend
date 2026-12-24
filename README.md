@@ -188,7 +188,7 @@ The project uses a **custom client-side router** built directly in `App.tsx` —
 
 ```typescript
 // State
-const [currentPage, setCurrentPage] = useState<Page>("home");
+const [currentPage, setCurrentPage] = useState<Page>(() => pageFromPath(window.location.pathname));
 const [homeKey, setHomeKey]         = useState(0);   // forces remount on home reset
 const [pageKey, setPageKey]         = useState(0);   // forces remount on navigation
 
@@ -203,7 +203,9 @@ const handleNavigate = (page: Page) => {
 
 Each page remounts on navigation via the `key` prop, which naturally re-initialises all GSAP and Lenis contexts without needing manual teardown per-component.
 
-Browser **back / forward** is handled via a `popstate` event listener that reads `event.state.page`.
+Browser **back / forward** is handled via a `popstate` event listener that reads `event.state.page`, falling back to the address.
+
+`src/seo.json` is the list of pages: each entry holds the address and the browser title and description in both languages. At build time `vite.config.ts` writes a real `<page>/index.html` for each one, so search engines and link previews get the right title. **To add a page, add it there as well as in `App.tsx`.**
 
 ### Route Map
 
@@ -222,6 +224,7 @@ Browser **back / forward** is handled via a `popstate` event listener that reads
 | `contact-us` | `/contact-us` | `ContactUsPage` |
 | `gx-training` | `/gx-training` | `GxTrainingPage` |
 | `gx-brochure` | `/gx-brochure` | `GxBrochurePage` |
+| `aarc` | `/aarc` | `AARCPage` |
 
 ---
 
@@ -628,13 +631,16 @@ The site is a SPA deployed to Japanese shared hosting via Apache. A `.htaccess` 
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
+  RewriteRule ^assets/ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
 ```
 
-This redirects every non-file request back to `index.html`, letting the custom router in `App.tsx` handle it.
+This redirects every non-file request back to `index.html`, letting the custom router in `App.tsx` handle it. The same file turns on compression and long caching for the hashed build files.
+
+Pictures and videos used by the site are the web-sized copies in `src/components/images/web/`; the originals beside that folder are kept as masters and are not shipped.
 
 ---
 

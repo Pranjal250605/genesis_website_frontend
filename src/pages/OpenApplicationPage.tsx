@@ -1,8 +1,7 @@
 import { useRef, useState } from "react"
-import { motion } from "framer-motion"
 import { useTranslation } from "react-i18next"
-import { ArrowLeft, Upload, Send, FileText, X, CheckCircle, AlertCircle } from "lucide-react"
-import Starry from "@/components/ui/Starry"
+import { Upload, Send, FileText, X, CheckCircle, AlertCircle } from "lucide-react"
+import { BackLink, PageHero, rich } from "@/components/ui/kit"
 import { supabase } from "@/lib/supabase"
 
 interface OpenApplicationPageProps {
@@ -86,144 +85,92 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] relative overflow-hidden">
-      <Starry />
-
-      {/* Ambient glow */}
-      <motion.div
-        animate={{
-          opacity: [0.05, 0.12, 0.05],
-          scale: [1, 1.1, 1],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="fixed top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-amber-400/10 blur-[120px] pointer-events-none"
+    <div className="bg-white">
+      <PageHero
+        back={<BackLink onClick={() => onNavigate("join-us")}>{t("open_application_page.back")}</BackLink>}
+        eyebrow={t("open_application_page.eyebrow")}
+        title={<span dangerouslySetInnerHTML={rich(t("open_application_page.title"))} />}
+        sub={t("open_application_page.subtitle")}
       />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-8 pt-32 pb-24">
-        {/* Back button */}
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          onClick={() => onNavigate("join-us")}
-          className="group flex items-center gap-2 mb-12 text-white/40 hover:text-amber-400 transition-colors duration-300"
-        >
-          <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
-          <span className="text-sm uppercase tracking-wider">{t("open_application_page.back")}</span>
-        </motion.button>
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-16"
-        >
-          <motion.span
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-amber-400 text-[11px] font-bold uppercase tracking-[0.6em] mb-6 block"
-          >
-            {t("open_application_page.eyebrow")}
-          </motion.span>
-
-          <h1
-            className="text-[48px] lg:text-[64px] font-bold text-white tracking-tight leading-[0.95] mb-6"
-            dangerouslySetInnerHTML={{
-              __html: t("open_application_page.title")
-                .replace("<1>", '<span class="text-amber-400">')
-                .replace("</1>", "</span>"),
-            }}
-          />
-
-          <p className="text-[18px] text-white/50 leading-relaxed max-w-2xl">
-            {t("open_application_page.subtitle")}
-          </p>
-        </motion.div>
-
+      <div className="mx-auto w-full max-w-[960px] px-5 pb-24 pt-12 sm:px-8 sm:pb-32">
         {/* Success State */}
         {submitStatus === "success" ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-[32px] border border-green-400/20 bg-green-400/[0.04] backdrop-blur-xl p-10 text-center"
+          <div
+            className="rounded-[28px] bg-[#e4f2ea] p-10 text-center"
           >
-            <CheckCircle size={48} className="text-green-400 mx-auto mb-4" />
-            <h3 className="text-white text-xl font-bold mb-2">{t("open_application_page.success_title")}</h3>
-            <p className="text-white/50 text-[15px]">{t("open_application_page.success_body")}</p>
+            <CheckCircle size={48} className="text-gx mx-auto mb-4" />
+            <h3 className="text-xl font-bold mb-2">{t("open_application_page.success_title")}</h3>
+            <p className="text-body text-[15px]">{t("open_application_page.success_body")}</p>
             <button
               onClick={() => setSubmitStatus("idle")}
-              className="mt-6 text-amber-400 text-sm uppercase tracking-wider hover:text-amber-300 transition-colors"
+              className="mt-6 min-h-11 text-sm font-bold text-navy underline underline-offset-4 hover:text-brand"
             >
               Submit another application
             </button>
-          </motion.div>
+          </div>
         ) : (
           /* Form */
-          <motion.form
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          <form
             onSubmit={handleSubmit}
             className="space-y-8"
           >
             {/* Personal Information */}
-            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] backdrop-blur-xl p-8 lg:p-10">
-              <h3 className="text-white text-xl font-bold mb-6 uppercase tracking-wider">{t("open_application_page.personal_info")}</h3>
+            <div className="rounded-[28px] bg-mist p-6 sm:p-10">
+              <h3 className="mb-6 text-xl font-bold">{t("open_application_page.personal_info")}</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.full_name")} <span className="text-amber-400">*</span></label>
+                  <label htmlFor="application-fullName" className="field-label">{t("open_application_page.full_name")} <span className="text-[#b3261e]">*</span></label>
                   <input
                     type="text"
+                    id="application-fullName"
                     name="fullName"
                     required
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                    className="field"
                     placeholder={t("open_application_page.full_name_placeholder")}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.email")} <span className="text-amber-400">*</span></label>
+                  <label htmlFor="application-email" className="field-label">{t("open_application_page.email")} <span className="text-[#b3261e]">*</span></label>
                   <input
                     type="email"
+                    id="application-email"
                     name="email"
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                    className="field"
                     placeholder={t("open_application_page.email_placeholder")}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.phone")}</label>
+                  <label htmlFor="application-phone" className="field-label">{t("open_application_page.phone")}</label>
                   <input
                     type="tel"
+                    id="application-phone"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                    className="field"
                     placeholder="+1 (555) 000-0000"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.location")} <span className="text-amber-400">*</span></label>
+                  <label htmlFor="application-location" className="field-label">{t("open_application_page.location")} <span className="text-[#b3261e]">*</span></label>
                   <input
                     type="text"
+                    id="application-location"
                     name="location"
                     required
                     value={formData.location}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                    className="field"
                     placeholder={t("open_application_page.location_placeholder")}
                   />
                 </div>
@@ -231,31 +178,33 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
             </div>
 
             {/* Professional Information */}
-            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] backdrop-blur-xl p-8 lg:p-10">
-              <h3 className="text-white text-xl font-bold mb-6 uppercase tracking-wider">{t("open_application_page.professional_bg")}</h3>
+            <div className="rounded-[28px] bg-mist p-6 sm:p-10">
+              <h3 className="mb-6 text-xl font-bold">{t("open_application_page.professional_bg")}</h3>
 
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.linkedin")}</label>
+                    <label htmlFor="application-linkedIn" className="field-label">{t("open_application_page.linkedin")}</label>
                     <input
                       type="url"
+                      id="application-linkedIn"
                       name="linkedIn"
                       value={formData.linkedIn}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                      className="field"
                       placeholder="linkedin.com/in/yourprofile"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.portfolio")}</label>
+                    <label htmlFor="application-portfolio" className="field-label">{t("open_application_page.portfolio")}</label>
                     <input
                       type="url"
+                      id="application-portfolio"
                       name="portfolio"
                       value={formData.portfolio}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                      className="field"
                       placeholder="yourportfolio.com"
                     />
                   </div>
@@ -263,13 +212,14 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.experience")} <span className="text-amber-400">*</span></label>
+                    <label htmlFor="application-yearsOfExperience" className="field-label">{t("open_application_page.experience")} <span className="text-[#b3261e]">*</span></label>
                     <select
+                      id="application-yearsOfExperience"
                       name="yearsOfExperience"
                       required
                       value={formData.yearsOfExperience}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                      className="field"
                     >
                       <option value="">{t("open_application_page.select_experience")}</option>
                       <option value="0-1">{t("open_application_page.exp_0_1")}</option>
@@ -281,12 +231,13 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
                   </div>
 
                   <div>
-                    <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.availability")}</label>
+                    <label htmlFor="application-availability" className="field-label">{t("open_application_page.availability")}</label>
                     <select
+                      id="application-availability"
                       name="availability"
                       value={formData.availability}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                      className="field"
                     >
                       <option value="">{t("open_application_page.avail_select")}</option>
                       <option value="immediate">{t("open_application_page.avail_immediate")}</option>
@@ -298,27 +249,29 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.expertise")} <span className="text-amber-400">*</span></label>
+                  <label htmlFor="application-expertise" className="field-label">{t("open_application_page.expertise")} <span className="text-[#b3261e]">*</span></label>
                   <input
                     type="text"
+                    id="application-expertise"
                     name="expertise"
                     required
                     value={formData.expertise}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300"
+                    className="field"
                     placeholder={t("open_application_page.expertise_placeholder")}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm uppercase tracking-wider mb-3">{t("open_application_page.why_genesis")} <span className="text-amber-400">*</span></label>
+                  <label htmlFor="application-motivation" className="field-label">{t("open_application_page.why_genesis")} <span className="text-[#b3261e]">*</span></label>
                   <textarea
+                    id="application-motivation"
                     name="motivation"
                     required
                     rows={6}
                     value={formData.motivation}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 focus:border-amber-400/50 focus:outline-none transition-colors duration-300 resize-none"
+                    className="field resize-none"
                     placeholder={t("open_application_page.why_genesis_placeholder")}
                   />
                 </div>
@@ -326,8 +279,8 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
             </div>
 
             {/* Resume / CV Upload */}
-            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] backdrop-blur-xl p-8 lg:p-10">
-              <h3 className="text-white text-xl font-bold mb-6 uppercase tracking-wider">{t("open_application_page.resume_title")}</h3>
+            <div className="rounded-[28px] bg-mist p-6 sm:p-10">
+              <h3 className="mb-6 text-xl font-bold">{t("open_application_page.resume_title")}</h3>
 
               <input
                 ref={fileInputRef}
@@ -345,34 +298,34 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
                   fileInputRef.current?.click()
                 }}
                 className={`w-full px-6 py-8 rounded-2xl border border-dashed ${
-                  cvFile ? "border-amber-400/30 bg-amber-400/[0.03]" : "border-white/15 bg-white/[0.02]"
-                } text-center transition-all duration-300 hover:border-amber-400/30 hover:bg-white/[0.04] group cursor-pointer`}
+                  cvFile ? "border-navy bg-white" : "border-[#93a5b7] bg-white"
+                } text-center transition-all duration-300 hover:border-navy hover:bg-[#f7fafc] group cursor-pointer`}
               >
                 {cvFile ? (
                   <div className="flex items-center justify-center gap-3">
-                    <FileText size={20} className="text-amber-400" />
-                    <span className="text-white/70 text-[15px]">{cvFile.name}</span>
+                    <FileText size={20} className="text-navy" />
+                    <span className="text-ink text-[15px]">{cvFile.name}</span>
                     <span
                       onClick={(e) => {
                         e.stopPropagation()
                         setCvFile(null)
                         if (fileInputRef.current) fileInputRef.current.value = ""
                       }}
-                      className="ml-2 p-1 rounded-full hover:bg-white/10 transition-colors"
+                      className="ml-2 p-1 rounded-full hover:bg-sky transition-colors"
                     >
-                      <X size={14} className="text-white/40 hover:text-white" />
+                      <X size={14} className="text-body hover:text-ink" />
                     </span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-3">
                     <Upload
                       size={28}
-                      className="text-white/20 transition-colors duration-300 group-hover:text-amber-400/60"
+                      className="text-navy"
                     />
-                    <span className="text-white/30 text-[14px] transition-colors duration-300 group-hover:text-white/50">
+                    <span className="text-ink text-[15px] font-bold">
                       {t("open_application_page.resume_upload")}
                     </span>
-                    <span className="text-white/15 text-[12px]">
+                    <span className="text-muted text-[13px]">
                       {t("open_application_page.resume_formats")}
                     </span>
                   </div>
@@ -382,28 +335,22 @@ export default function OpenApplicationPage({ onNavigate }: OpenApplicationPageP
 
             {/* Error feedback */}
             {submitStatus === "error" && (
-              <div className="flex items-center gap-3 rounded-xl border border-red-400/20 bg-red-400/[0.04] px-5 py-3">
-                <AlertCircle size={18} className="text-red-400 shrink-0" />
-                <p className="text-red-300 text-sm">{errorMessage}</p>
+              <div className="flex items-center gap-3 rounded-xl border border-[#e2a9a5] bg-[#fdf1f0] px-5 py-3">
+                <AlertCircle size={18} className="text-[#b3261e] shrink-0" />
+                <p className="text-[#8f1f18] text-sm">{errorMessage}</p>
               </div>
             )}
 
             {/* Submit Button */}
-            <motion.button
-              type="submit"
-              disabled={submitStatus === "loading"}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full group relative px-8 py-5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold text-sm uppercase tracking-wider overflow-hidden transition-all duration-500 hover:shadow-[0_0_60px_rgba(251,191,36,0.4)] flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
+            <button type="submit" disabled={submitStatus === "loading"} className="btn group w-full !min-h-[60px] !text-base">
               <span>{submitStatus === "loading" ? t("open_application_page.submitting") : t("open_application_page.submit")}</span>
               <Send size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
-            </motion.button>
+            </button>
 
-            <p className="text-center text-white/30 text-xs">
+            <p className="text-center text-[13px] text-muted">
               {t("open_application_page.disclaimer")}
             </p>
-          </motion.form>
+          </form>
         )}
       </div>
     </div>

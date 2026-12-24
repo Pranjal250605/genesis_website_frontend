@@ -1,125 +1,99 @@
 import { useTranslation } from 'react-i18next';
-import Starry from "@/components/ui/Starry";
 import { ArrowUpRight } from "lucide-react";
-import Logo from "@/components/images/logo.png"
+import Logo from "@/components/images/web/logo.webp"
+
+type FooterPage = "home" | "about-us" | "services" | "impact-innovation" | "careers" | "social-initiatives" | "join-us" | "updates" | "contact-us";
 
 interface ContactProps {
-  onNavigate?: (page: "home" | "about-us" | "services" | "impact-innovation" | "careers" | "social-initiatives" | "join-us" | "updates" | "contact-us") => void;
+  onNavigate?: (page: FooterPage) => void;
 }
+
+const columns: { key: string; links: { key: string; page: FooterPage }[] }[] = [
+  { key: "company", links: [{ key: "whoAreWe", page: "about-us" }, { key: "governance", page: "about-us" }, { key: "theTeam", page: "about-us" }] },
+  { key: "commitment", links: [{ key: "positionNotes", page: "social-initiatives" }, { key: "areasIntervention", page: "services" }, { key: "newsroom", page: "updates" }] },
+  { key: "members", links: [{ key: "ourMembers", page: "about-us" }, { key: "associateMembers", page: "about-us" }, { key: "join", page: "join-us" }] },
+];
+
+const follow = [
+  { key: "linkedin", href: "https://www.linkedin.com/company/genesis" },
+  { key: "x", href: "https://x.com/genesis" },
+  { key: "youtube", href: "https://youtube.com/@genesis" },
+];
 
 export default function Contact({ onNavigate }: ContactProps = {}) {
   const { t } = useTranslation();
+  const link = "inline-flex min-h-11 items-center text-left text-sm text-body underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-9";
 
   return (
-    <div className="relative min-h-screen bg-[#050505] pt-24 sm:pt-32 pb-10 px-5 sm:px-6 lg:px-20 overflow-hidden flex flex-col">
-      <Starry />
-
-      {/* 1. CALL TO ACTION SECTION */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto text-center mb-16 sm:mb-32">
-        <span className="text-amber-400 text-sm font-semibold uppercase tracking-[0.3em] mb-4 block font-['Montserrat']">
-          {t('contactSection.eyebrow')}
-        </span>
+    <div className="bg-white">
+      {/* Call to action */}
+      <div className="wrap py-20 sm:py-28">
         <button
           onClick={() => onNavigate?.("contact-us")}
-          className="group cursor-pointer relative w-full py-5 px-6 rounded-[73px] bg-white/5 border border-white/10 hover:bg-white/10 transition-all overflow-hidden block"
+          className="group block w-full rounded-[32px] bg-gradient-to-r from-navy via-brand to-[#4d9fc4] p-[3px] text-left sm:rounded-[44px]"
         >
-          <div className="flex items-center justify-center gap-4">
-            <h2 className="text-white text-2xl sm:text-4xl lg:text-6xl font-bold font-['Inter']">
-              {t('contactSection.cta')}
-            </h2>
-            <ArrowUpRight className="text-white w-6 h-6 sm:w-10 sm:h-10 lg:w-14 lg:h-14 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </div>
+          <span className="flex items-center justify-between gap-6 rounded-[29px] bg-white px-7 py-10 transition-colors duration-300 group-hover:bg-[#f3f8fb] sm:rounded-[41px] sm:px-14 sm:py-16">
+            <span>
+              <span className="t-label mb-2">{t('contactSection.eyebrow')}</span>
+              <span className="t-title block text-ink" role="heading" aria-level={2}>{t('contactSection.cta')}</span>
+            </span>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-navy text-white transition-colors duration-300 group-hover:bg-brand sm:h-20 sm:w-20">
+              <ArrowUpRight className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-8 sm:w-8" />
+            </span>
+          </span>
         </button>
       </div>
 
-    <div className="relative z-10 w-full max-w-7xl mx-auto flex-1 flex flex-col">
-       {/* 2. MAIN FOOTER LINKS GRID */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12 sm:mb-20 border-t border-white/20 pt-10 sm:pt-16 justify-items-center">
-          {/* COMPANY */}
-          <div className="flex flex-col gap-6 w-fit items-start text-left">
-            <h4 className="text-white text-sm font-bold tracking-widest font-['Montserrat']">
-              {t('contactSection.company.title')}
-            </h4>
-            <ul className="flex flex-col gap-3 items-start">
-              <li><button onClick={() => onNavigate?.("about-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.company.whoAreWe')}</button></li>
-              <li><button onClick={() => onNavigate?.("about-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.company.governance')}</button></li>
-              <li><button onClick={() => onNavigate?.("about-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.company.theTeam')}</button></li>
-            </ul>
-          </div>
-
-          {/* COMMITMENT */}
-          <div className="flex flex-col gap-6 w-fit items-start text-left">
-            <h4 className="text-white text-sm font-bold tracking-widest font-['Montserrat']">
-              {t('contactSection.commitment.title')}
-            </h4>
-            <ul className="flex flex-col gap-3 items-start">
-              <li><button onClick={() => onNavigate?.("social-initiatives")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.commitment.positionNotes')}</button></li>
-              <li><button onClick={() => onNavigate?.("services")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.commitment.areasIntervention')}</button></li>
-              <li><button onClick={() => onNavigate?.("updates")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.commitment.newsroom')}</button></li>
-            </ul>
-          </div>
-
-          {/* OUR MEMBERS */}
-          <div className="flex flex-col gap-6 w-fit items-start text-left">
-            <h4 className="text-white text-sm font-bold tracking-widest font-['Montserrat']">
-              {t('contactSection.members.title')}
-            </h4>
-            <ul className="flex flex-col gap-3 items-start">
-              <li><button onClick={() => onNavigate?.("about-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.members.ourMembers')}</button></li>
-              <li><button onClick={() => onNavigate?.("about-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.members.associateMembers')}</button></li>
-              <li><button onClick={() => onNavigate?.("join-us")} className="text-white/60 text-sm hover:text-white transition-colors font-['Inter'] text-left">{t('contactSection.members.join')}</button></li>
-            </ul>
-          </div>
-
-          {/* FOLLOW US */}
-          <div className="flex flex-col gap-6 w-fit items-start text-left">
-            <h4 className="text-white text-sm font-bold tracking-widest font-['Montserrat']">
-              {t('contactSection.followUs.title')}
-            </h4>
-            <ul className="flex flex-col gap-3 items-start">
-              <li><a href="https://www.linkedin.com/company/genesis" target="_blank" rel="noopener noreferrer" className="text-white/60 text-sm hover:text-white transition-colors font-['Inter']">{t('contactSection.followUs.linkedin')}</a></li>
-              <li><a href="https://x.com/genesis" target="_blank" rel="noopener noreferrer" className="text-white/60 text-sm hover:text-white transition-colors font-['Inter']">{t('contactSection.followUs.x')}</a></li>
-              <li><a href="https://youtube.com/@genesis" target="_blank" rel="noopener noreferrer" className="text-white/60 text-sm hover:text-white transition-colors font-['Inter']">{t('contactSection.followUs.youtube')}</a></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 3. CONTACT & LOGO SECTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 pb-12 border-t border-white/20 pt-16 items-start">
-          {/* Logo Placeholder */}
-          <div className="flex items-center justify-start h-full">
-            <div className="text-white text-5xl font-bold tracking-tighter italic">
-               <img src={Logo} className="max-w-[200px] sm:max-w-none w-auto h-auto" />
-            </div>
-          </div>
-
-          {/* Contact Details */}
-          <div className="flex flex-col gap-8">
-            <div className="flex items-center gap-4">
-              <h4 className="text-white text-lg font-bold font-['Montserrat']">{t('contactSection.contact.title')}</h4>
+      {/* Sitemap footer */}
+      <footer className="bg-[#e9eef3]">
+        <div className="wrap pt-14 sm:pt-20">
+          <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
+            <div>
+              <img width={480} height={223} loading="lazy" decoding="async" src={Logo} alt="" className="-ml-3 h-24 w-auto" />
+              <h4 className="mt-7 text-[15px] font-bold">{t('contactSection.contact.title')}</h4>
+              <dl className="mt-3 space-y-4 text-sm leading-[1.8]">
+                <div>
+                  <dt className="text-[13px] text-muted">{t('contactSection.contact.phone')}</dt>
+                  <dd className="text-ink">{t('contactSection.contact.phoneValue')}</dd>
+                </div>
+                <div>
+                  <dt className="text-[13px] text-muted">{t('contactSection.contact.address')}</dt>
+                  {/* The Japanese string stores its line break as the two characters "\n" */}
+                  <dd className="whitespace-pre-line text-ink">{t('contactSection.contact.addressValue').replace(/\\n/g, "\n")}</dd>
+                </div>
+              </dl>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              <div className="flex flex-col gap-1">
-                <p className="text-white/40 text-xs uppercase font-['Inter']">{t('contactSection.contact.phone')}</p>
-                <p className="text-white/60 text-sm font-['Inter']">{t('contactSection.contact.phoneValue')}</p>
-              </div>
-              <div className="flex flex-col gap-1">
-                <p className="text-white/40 text-xs uppercase font-['Inter']">{t('contactSection.contact.address')}</p>
-                <p className="text-white/60 text-sm font-['Inter'] whitespace-pre-line">{t('contactSection.contact.addressValue')}</p>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+              {columns.map((c) => (
+                <div key={c.key}>
+                  <h4 className="border-b border-[#b9c6d3] pb-3 text-[15px] font-bold">{t(`contactSection.${c.key}.title`)}</h4>
+                  <ul className="mt-3">
+                    {c.links.map((l) => (
+                      <li key={l.key}><button onClick={() => onNavigate?.(l.page)} className={link}>{t(`contactSection.${c.key}.${l.key}`)}</button></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <div>
+                <h4 className="border-b border-[#b9c6d3] pb-3 text-[15px] font-bold">{t('contactSection.followUs.title')}</h4>
+                <ul className="mt-3">
+                  {follow.map((f) => (
+                    <li key={f.key}><a href={f.href} target="_blank" rel="noopener noreferrer" className={link}>{t(`contactSection.followUs.${f.key}`)}</a></li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 4. BOTTOM BAR */}
-        <div className="mt-auto pt-8 border-t border-white/10 flex flex-wrap justify-center lg:justify-end gap-4 sm:gap-8">
-          <a href="#" className="text-white/40 text-xs hover:text-white transition-colors">{t('contactSection.legal.privacy')}</a>
-          <a href="#" className="text-white/40 text-xs hover:text-white transition-colors">{t('contactSection.legal.legal')}</a>
-          <a href="#" className="text-white/40 text-xs hover:text-white transition-colors">{t('contactSection.legal.cookies')}</a>
-          <p className="text-white/40 text-xs">{t('contactSection.legal.copyright')}</p>
+          <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-[#c7d2dc] py-6 pr-16 min-[1440px]:pr-0 text-[13px] text-body">
+            {["privacy", "legal", "cookies"].map((k) => (
+              <a key={k} href="#" className="inline-flex min-h-11 items-center transition-colors hover:text-brand">{t(`contactSection.legal.${k}`)}</a>
+            ))}
+            <p className="py-2 lg:ml-auto">{t('contactSection.legal.copyright')}</p>
+          </div>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }

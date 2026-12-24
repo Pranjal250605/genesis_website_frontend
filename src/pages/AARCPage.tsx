@@ -11,7 +11,7 @@ interface AARCPageProps {
 
 export default function AARCPage({ onNavigate: _onNavigate }: AARCPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <AARC />
     </div>
   );

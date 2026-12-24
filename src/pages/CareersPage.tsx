@@ -6,7 +6,7 @@ interface CareersPageProps {
 
 export default function CareersPage({ onNavigate }: CareersPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <Careers onNavigate={onNavigate} />
     </div>
   )

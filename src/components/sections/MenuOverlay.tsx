@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
+import { Orb } from "@/components/ui/kit";
 import MapTexture from "@/components/images/image 27.png";
 
 const menuItemKeys = [
@@ -59,158 +60,58 @@ export default function MenuOverlay({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[999]"
+          className="fixed inset-0 z-[999] overflow-y-auto bg-gradient-to-br from-white via-[#f3f8fb] to-sky"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
-          {/* Layer 1: Dark gradient base */}
-          <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-[#1a1200]" />
+          {/* Navy globe at the right edge */}
+          <div aria-hidden className="pointer-events-none fixed -bottom-[34vw] -right-[16vw] h-[70vw] w-[70vw] overflow-hidden rounded-full bg-sky lg:-bottom-[24vw] lg:h-[56vw] lg:w-[56vw]">
+            <img src={MapTexture} alt="" className="h-full w-full object-cover opacity-80" />
+          </div>
 
-          {/* Layer 2: Earth-like radial glow — mobile */}
-          <div
-            className="absolute pointer-events-none sm:hidden"
-            style={{
-              bottom: "-15%",
-              right: "-40%",
-              width: "90vw",
-              height: "90vw",
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle at 40% 40%, #D6BC97 0%, #b39a72 15%, #7a6845 30%, #4a3f28 50%, #1a1400 70%, transparent 85%)",
-              opacity: 0.7,
-            }}
-          />
-          {/* Layer 2: Earth-like radial glow — desktop */}
-          <div
-            className="absolute pointer-events-none hidden sm:block"
-            style={{
-              bottom: "-30%",
-              right: "-10%",
-              width: "70vw",
-              height: "70vw",
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle at 40% 40%, #D6BC97 0%, #b39a72 15%, #7a6845 30%, #4a3f28 50%, #1a1400 70%, transparent 85%)",
-              opacity: 0.7,
-            }}
-          />
-
-          {/* Layer 3: Map texture — mobile */}
-          <img
-            src={MapTexture}
-            alt=""
-            className="absolute pointer-events-none sm:hidden"
-            style={{
-              bottom: "-15%",
-              right: "-40%",
-              width: "90vw",
-              height: "90vw",
-              borderRadius: "50%",
-              objectFit: "cover",
-              opacity: 1,
-            }}
-          />
-          {/* Layer 3: Map texture — desktop */}
-          <img
-            src={MapTexture}
-            alt=""
-            className="absolute pointer-events-none hidden sm:block"
-            style={{
-              bottom: "-30%",
-              right: "-10%",
-              width: "70vw",
-              height: "70vw",
-              borderRadius: "50%",
-              objectFit: "cover",
-              opacity: 1,
-            }}
-          />
-
-          {/* Layer 4: Glass blur */}
-          <div className="absolute inset-0 backdrop-blur-xl" />
-
-          {/* Layer 5: Content */}
-          <div className="relative z-10 h-full flex flex-col px-6 sm:px-12 lg:px-20 pt-24 sm:pt-32">
-            {/* Menu links */}
-            <div className="flex-1 flex flex-col justify-center gap-5">
+          <div className="wrap relative flex min-h-full flex-col pt-24 sm:pt-36">
+            <div className="grid flex-1 content-start gap-x-14 md:grid-cols-2 lg:max-w-[960px]">
               {menuItemKeys.map((key, i) => (
-                <motion.span
+                <button
                   key={key}
-                  initial={{ x: -40, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.15 + i * 0.08,
-                    ease: "easeOut",
-                  }}
-                  className="text-white/90 text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight hover:text-amber-400 transition-colors duration-300 w-fit cursor-pointer"
                   onClick={() => handleClick(i)}
+                  className="group rise flex min-h-[60px] items-center justify-between gap-4 border-b border-line py-3 text-left text-lg font-bold text-ink transition-colors hover:text-brand sm:min-h-[76px] sm:text-[22px]"
+                  style={{ animationDelay: `${60 + i * 40}ms` }}
                 >
                   {t(`menu.${key}`)}
-                </motion.span>
+                  <Orb />
+                </button>
               ))}
-
-              {/* Accent link */}
-              <motion.a
+              <a
                 href="https://edify.jp/"
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ x: -40, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.15 + menuItemKeys.length * 0.08,
-                  ease: "easeOut",
-                }}
-                className="text-[#4ade80] text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight hover:text-[#86efac] transition-colors duration-300 w-fit cursor-pointer mt-2"
+                className="group rise flex min-h-[60px] items-center justify-between gap-4 border-b border-line py-3 text-lg font-bold text-brand sm:min-h-[76px] sm:text-[22px]"
+                style={{ animationDelay: "340ms" }}
               >
                 {t('menu.edify')}
-              </motion.a>
+                <Orb out />
+              </a>
 
-              {/* Mobile-only: Updates + Join Us pills */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 + (menuItemKeys.length + 1) * 0.08, ease: "easeOut" }}
-                className="sm:hidden flex gap-3 mt-4"
-              >
-                <button
-                  onClick={() => { onNavigate("updates"); onClose(); }}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-white/[0.04] text-white/70 text-sm font-semibold tracking-widest uppercase hover:border-white/40 hover:text-white active:scale-95 transition-all duration-300"
-                >
+              {/* Mobile-only: Updates + Join Us */}
+              <div className="mt-7 flex gap-3 sm:hidden">
+                <button onClick={() => { onNavigate("updates"); onClose(); }} className="btn btn-line flex-1 !px-4">
                   {t('menu.updatesUpper')}
                 </button>
-                <button
-                  onClick={() => { onNavigate("join-us"); onClose(); }}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-400/[0.06] text-amber-400 text-sm font-semibold tracking-widest uppercase hover:border-amber-400/70 hover:bg-amber-400/[0.12] active:scale-95 transition-all duration-300"
-                >
+                <button onClick={() => { onNavigate("join-us"); onClose(); }} className="btn flex-1 !px-4">
                   {t('menu.joinUsUpper')}
                 </button>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Footer */}
-            <motion.div
-              className="pb-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <div className="w-full h-px bg-white/10 mb-6" />
-              <div className="flex gap-8">
-                <span className="text-white/70 text-sm font-medium hover:text-white transition-colors duration-300 cursor-default">
-                  {t('socials.instagram')}
-                </span>
-                <span className="text-white/70 text-sm font-medium hover:text-white transition-colors duration-300 cursor-default">
-                  {t('socials.linkedin')}
-                </span>
-                <span className="text-white/70 text-sm font-medium hover:text-white transition-colors duration-300 cursor-default">
-                  {t('socials.twitter')}
-                </span>
-              </div>
-            </motion.div>
+            <div className="flex gap-8 py-10 text-sm text-body">
+              <span>{t('socials.instagram')}</span>
+              <span>{t('socials.linkedin')}</span>
+              <span>{t('socials.twitter')}</span>
+            </div>
           </div>
         </motion.div>
       )}

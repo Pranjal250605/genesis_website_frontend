@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useState } from "react"
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from "react"
 import Lenis from "lenis"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import "@/i18n"
+import { pageFromPath, pathOf, usePageMeta, type Page } from "@/lib/pages"
 
 // Layout Components
 import Navbar from "@/components/sections/Navbar"
@@ -17,56 +18,55 @@ import Partners from "@/components/sections/Partners"
 import CeoVision from "@/components/sections/CeoVision"
 import Contact from "@/components/sections/Contact"
 
-// Pages
-import AboutUsPage from "@/pages/AboutUsPage"
-import ServicesPage from "@/pages/ServicesPage"
-import ImpactInnovationPage from "@/pages/ImpactInnovationPage"
-import CareersPage from "@/pages/CareersPage"
-import SocialInitiativesPage from "@/pages/SocialInitiativesPage"
-import JoinUsPage from "@/pages/JoinUsPage" // New import
-import UpdatesPage from "@/pages/UpdatesPage" // New import
-import OpenApplicationPage from "@/pages/OpenApplicationPage"
-import JapanPortfolioPage from "@/pages/JapanPortfolioPage"
-import ContactUsPage from "@/pages/ContactUsPage"
-import GxTrainingPage from "@/pages/GxTrainingPage"
-import GxBrochurePage from "@/pages/GxBrochurePage"
-import AARCPage from "@/pages/AARCPage"
 import ChatWidget from "@/components/chat/ChatWidget"
 
 gsap.registerPlugin(ScrollTrigger)
 
-type Page =
-  | "home"
-  | "about-us"
-  | "services"
-  | "impact-innovation"
-  | "careers"
-  | "social-initiatives"
-  | "join-us"
-  | "updates"
-  | "open-application"
-  | "japan-portfolio"
-  | "contact-us"
-  | "gx-training"
-  | "gx-brochure"
-  | "aarc"
-
-const urlMap: Record<Page, string> = {
-  home: "/",
-  "about-us": "/about-us",
-  services: "/services",
-  "impact-innovation": "/impact-innovation",
-  careers: "/careers",
-  "social-initiatives": "/social-initiatives",
-  "join-us": "/join-us",
-  updates: "/updates",
-  "open-application": "/open-application",
-  "japan-portfolio": "/japan-portfolio",
-  "contact-us": "/contact-us",
-  "gx-training": "/gx-training",
-  "gx-brochure": "/gx-brochure",
-  aarc: "/aarc",
+// Inner pages load on demand, so the first visit only downloads what it shows
+const pageImports = {
+  AboutUsPage: () => import("@/pages/AboutUsPage"),
+  ServicesPage: () => import("@/pages/ServicesPage"),
+  ImpactInnovationPage: () => import("@/pages/ImpactInnovationPage"),
+  CareersPage: () => import("@/pages/CareersPage"),
+  SocialInitiativesPage: () => import("@/pages/SocialInitiativesPage"),
+  JoinUsPage: () => import("@/pages/JoinUsPage"),
+  UpdatesPage: () => import("@/pages/UpdatesPage"),
+  OpenApplicationPage: () => import("@/pages/OpenApplicationPage"),
+  JapanPortfolioPage: () => import("@/pages/JapanPortfolioPage"),
+  ContactUsPage: () => import("@/pages/ContactUsPage"),
+  GxTrainingPage: () => import("@/pages/GxTrainingPage"),
+  GxBrochurePage: () => import("@/pages/GxBrochurePage"),
+  AARCPage: () => import("@/pages/AARCPage"),
 }
+
+/**
+ * A tab left open across a release asks for page files that no longer exist.
+ * Reloading picks up the new release; the address already points at the right page.
+ */
+function loadPage<T>(load: () => Promise<T>): () => Promise<T> {
+  return () =>
+    load().catch((error) => {
+      const last = Number(sessionStorage.getItem("page-reload") || 0)
+      if (Date.now() - last < 30_000) throw error
+      sessionStorage.setItem("page-reload", String(Date.now()))
+      window.location.reload()
+      return new Promise<T>(() => {})
+    })
+}
+
+const AboutUsPage = lazy(loadPage(pageImports.AboutUsPage))
+const ServicesPage = lazy(loadPage(pageImports.ServicesPage))
+const ImpactInnovationPage = lazy(loadPage(pageImports.ImpactInnovationPage))
+const CareersPage = lazy(loadPage(pageImports.CareersPage))
+const SocialInitiativesPage = lazy(loadPage(pageImports.SocialInitiativesPage))
+const JoinUsPage = lazy(loadPage(pageImports.JoinUsPage))
+const UpdatesPage = lazy(loadPage(pageImports.UpdatesPage))
+const OpenApplicationPage = lazy(loadPage(pageImports.OpenApplicationPage))
+const JapanPortfolioPage = lazy(loadPage(pageImports.JapanPortfolioPage))
+const ContactUsPage = lazy(loadPage(pageImports.ContactUsPage))
+const GxTrainingPage = lazy(loadPage(pageImports.GxTrainingPage))
+const GxBrochurePage = lazy(loadPage(pageImports.GxBrochurePage))
+const AARCPage = lazy(loadPage(pageImports.AARCPage))
 
 function cleanupScrollState() {
   ScrollTrigger.getAll().forEach((st) => st.kill())
@@ -75,13 +75,14 @@ function cleanupScrollState() {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<Page>("home")
+  const [currentPage, setCurrentPage] = useState<Page>(() => pageFromPath(window.location.pathname))
   const [homeKey, setHomeKey] = useState(0)
   const [pageKey, setPageKey] = useState(0)
+  usePageMeta(currentPage)
 
   const handleNavigate = (page: Page) => {
     cleanupScrollState()
-    window.history.pushState({ page }, "", urlMap[page])
+    window.history.pushState({ page }, "", pathOf(page))
     setCurrentPage(page)
     setPageKey((k) => k + 1)
   }
@@ -95,13 +96,19 @@ export default function App() {
   // Handle browser back/forward
   useEffect(() => {
     const handlePop = (e: PopStateEvent) => {
-      const page = (e.state?.page as Page) || "home"
+      const page = (e.state?.page as Page) || pageFromPath(window.location.pathname)
       cleanupScrollState()
       setCurrentPage(page)
     }
 
     window.addEventListener("popstate", handlePop)
     return () => window.removeEventListener("popstate", handlePop)
+  }, [])
+
+  // Fetch the other pages once the first one has settled, so moving between them is instant
+  useEffect(() => {
+    const id = window.setTimeout(() => Object.values(pageImports).forEach((load) => load().catch(() => {})), 4000)
+    return () => window.clearTimeout(id)
   }, [])
 
   // Force scroll to 0 synchronously before children paint on every page change
@@ -143,7 +150,7 @@ export default function App() {
   }, [currentPage, homeKey, pageKey])
 
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} onHomeReset={handleHomeReset} />
       <ChatWidget />
 
@@ -161,6 +168,7 @@ export default function App() {
           </div>
         )}
 
+        <Suspense fallback={<div className="min-h-screen" />}>
         {currentPage === "about-us" && (
           <AboutUsPage key={pageKey} onNavigate={handleNavigate} />
         )}
@@ -212,6 +220,7 @@ export default function App() {
         {currentPage === "aarc" && (
           <AARCPage key={pageKey} onNavigate={handleNavigate} />
         )}
+        </Suspense>
       </main>
     </div>
   )

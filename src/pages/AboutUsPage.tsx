@@ -9,7 +9,7 @@ interface AboutUsPageProps {
 
 export default function AboutUsPage({ onNavigate: _onNavigate }: AboutUsPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <AboutUs />
       <TeamMarquee />
       <Global_Footprint />

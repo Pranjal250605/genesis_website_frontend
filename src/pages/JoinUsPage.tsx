@@ -17,7 +17,7 @@ interface JoinUsPageProps {
 
 export default function JoinUsPage({ onNavigate }: JoinUsPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <JoinUs onNavigate={onNavigate} />
     </div>
   )

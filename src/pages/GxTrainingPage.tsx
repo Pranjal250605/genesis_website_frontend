@@ -1,9 +1,8 @@
-import { motion } from "framer-motion"
 import { useTranslation } from "react-i18next"
-import { ArrowLeft, Leaf, Clock, Users, TrendingUp } from "lucide-react"
-import Starry from "@/components/ui/Starry"
-import reskillingGxImg from "@/components/images/reskillinggx.jpg"
-import takakoImg from "@/components/images/takako1.png"
+import { Leaf, Clock, Users, TrendingUp, ArrowUpRight } from "lucide-react"
+import { BackLink, SectionHead, rich } from "@/components/ui/kit"
+import reskillingGxImg from "@/components/images/web/reskilling-gx.webp"
+import takakoImg from "@/components/images/web/takako.webp"
 
 type NavigablePage = "home" | "services" | "contact-us" | "gx-brochure"
 
@@ -11,11 +10,7 @@ interface GxTrainingPageProps {
   onNavigate: (page: NavigablePage) => void
 }
 
-function richText(raw: string) {
-  return raw
-    .replace("<1>", '<span class="text-[#4ade80]">')
-    .replace("</1>", "</span>")
-}
+const richText = (raw: string) => rich(raw, "accent-gx")
 
 const subsidy_icons = [Leaf, Clock, TrendingUp, Users]
 
@@ -35,476 +30,152 @@ export default function GxTrainingPage({ onNavigate }: GxTrainingPageProps) {
 
   const outcomes = t("gx_training_page.outcomes", { returnObjects: true }) as string[]
 
+  const stats = [
+    { val: t("gx_training_page.stat_hours"), label: t("gx_training_page.stat_hours_label") },
+    { val: t("gx_training_page.stat_cost"), label: t("gx_training_page.stat_cost_label") },
+    { val: t("gx_training_page.stat_subsidy"), label: t("gx_training_page.stat_subsidy_label") },
+  ]
+  const gxLabel = "[&_.t-label]:text-gx"
+
   return (
-    <div className="min-h-screen bg-[#050505] overflow-hidden">
+    <div className={`overflow-hidden bg-white ${gxLabel}`}>
 
-      {/* ══════════════════════════════════════════
-          HERO — cinematic full-height banner
-      ══════════════════════════════════════════ */}
-      <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
-        {/* Background image */}
-        <motion.img
-          src={reskillingGxImg}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.2, ease: "easeOut" }}
+      {/* Hero: programme at the left, its real brochure at the right */}
+      <header
+        className="relative bg-gradient-to-r from-[#e2f1e8] to-[#f1f8f4]"
+        style={{ clipPath: "polygon(0 0,100% 0,100% calc(100% - clamp(24px,4.5vw,72px)),0 100%)" }}
+      >
+        <div aria-hidden className="absolute -right-[12vw] -top-[14vw] h-[56vw] w-[56vw] rounded-full bg-white/60" />
+        <div className="wrap rise relative grid items-center gap-12 pb-24 pt-10 sm:pb-36 sm:pt-16 lg:grid-cols-[7fr_4fr] lg:gap-20">
+          <div>
+            <BackLink onClick={() => onNavigate("services")}>{t("gx_training_page.back")}</BackLink>
+            <div className="flex flex-wrap gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full bg-gx px-4 py-1.5 text-[13px] font-bold text-white">
+                <Leaf size={14} strokeWidth={2.2} />
+                {t("gx_training_page.badge")}
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[#fbf1d9] px-4 py-1.5 text-[13px] font-bold text-[#7a5a10]">
+                {t("gx_training_page.subsidy_badge")}
+              </span>
+            </div>
+            <h1 className="t-display mt-5" dangerouslySetInnerHTML={richText(t("gx_training_page.title"))} />
+            <p className="t-lead mt-6 max-w-2xl">{t("gx_training_page.subtitle")}</p>
+            <dl className="mt-9 grid max-w-xl grid-cols-3 divide-x divide-line rounded-[20px] bg-white py-5 shadow-[0_10px_34px_rgb(16_48_94/0.08)]">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse px-3 text-center sm:px-6">
+                  <dt className="mt-1 text-[12px] leading-snug text-body sm:text-[13px]">{stat.label}</dt>
+                  <dd className="text-[24px] font-bold leading-tight text-gx sm:text-[34px]">{stat.val}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <img src={reskillingGxImg} alt="" className="mx-auto w-full max-w-[380px] rounded-[14px] shadow-[0_18px_50px_rgb(16_48_94/0.2)]" />
+        </div>
+      </header>
+
+      {/* Overview */}
+      <section className="wrap grid items-center gap-12 pb-20 pt-14 sm:pb-28 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <SectionHead
+          eyebrow={t("gx_training_page.overview_eyebrow")}
+          title={<span dangerouslySetInnerHTML={richText(t("gx_training_page.overview_title"))} />}
+          sub={t("gx_training_page.overview_body")}
         />
+        <article className="card max-w-[460px] lg:max-w-none">
+          <div className="aspect-[6/5] overflow-hidden">
+            <img loading="lazy" decoding="async" src={takakoImg} alt={t("gxSection.card.name")} className="h-full w-full object-cover object-[center_20%]" />
+          </div>
+          <div className="p-6 sm:p-8">
+            <span className="inline-block rounded-full bg-[#e4f2ea] px-3 py-1 text-[13px] font-bold text-gx">{t("gxSection.card.company")}</span>
+            <h4 className="mt-3 text-xl font-bold">{t("gxSection.card.name")}</h4>
+            <p className="mt-1 text-[14px] font-medium text-gx">{t("gxSection.card.subtitle")}</p>
+            <p className="mt-5 border-t border-line pt-5 text-[13px] font-bold text-muted">{t("gxSection.card.heading")}</p>
+            <ul className="mt-2 space-y-2 text-[14px] leading-[1.8] text-body">
+              {[t("gxSection.card.affiliation1"), t("gxSection.card.affiliation2")].map((aff) => <li key={aff}>{aff}</li>)}
+            </ul>
+          </div>
+        </article>
+      </section>
 
-        {/* Overlay layers */}
-        <div className="absolute inset-0 bg-black/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/80 via-transparent to-transparent" />
-
-        {/* Back button */}
-        <motion.button
-          onClick={() => onNavigate("services")}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="absolute top-28 left-5 sm:left-12 lg:left-24 flex items-center gap-2 text-white/50 hover:text-white text-[13px] uppercase tracking-[0.15em] transition-colors duration-300 group z-30"
-        >
-          <ArrowLeft
-            size={16}
-            strokeWidth={2}
-            className="group-hover:-translate-x-1 transition-transform duration-300"
+      {/* Curriculum */}
+      <section className="bg-mist py-20 sm:py-28">
+        <div className="wrap">
+          <SectionHead
+            eyebrow={t("gx_training_page.curriculum_eyebrow")}
+            title={<span dangerouslySetInnerHTML={richText(t("gx_training_page.curriculum_title"))} />}
+            sub={t("gx_training_page.curriculum_subtitle")}
           />
-          {t("gx_training_page.back")}
-        </motion.button>
-
-        {/* Hero content */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24 pb-20 sm:pb-28 lg:pb-36">
-          {/* Badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="flex flex-wrap items-center gap-3 mb-6"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/[0.07] text-[11px] font-bold uppercase tracking-[0.25em] text-[#4ade80]">
-              <Leaf size={12} strokeWidth={2.5} />
-              {t("gx_training_page.badge")}
-            </span>
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/[0.08] text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400">
-              {t("gx_training_page.subsidy_badge")}
-            </span>
-          </motion.div>
-
-          {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.5 }}
-            className="text-[36px] sm:text-[60px] lg:text-[80px] xl:text-[96px] font-bold text-white leading-[1.0] uppercase tracking-tight mb-6"
-            dangerouslySetInnerHTML={{ __html: richText(t("gx_training_page.title")) }}
-          />
-
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
-            className="text-[15px] sm:text-[18px] text-white/55 max-w-2xl leading-relaxed"
-          >
-            {t("gx_training_page.subtitle")}
-          </motion.p>
-
-          {/* Key stats strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-10 flex flex-wrap gap-px"
-          >
-            {[
-              { val: t("gx_training_page.stat_hours"), label: t("gx_training_page.stat_hours_label") },
-              { val: t("gx_training_page.stat_cost"), label: t("gx_training_page.stat_cost_label") },
-              { val: t("gx_training_page.stat_subsidy"), label: t("gx_training_page.stat_subsidy_label"), green: true },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center justify-center px-8 py-5 border border-white/10 bg-white/[0.04] backdrop-blur-md first:rounded-l-2xl last:rounded-r-2xl"
-              >
-                <span
-                  className={`text-[28px] sm:text-[36px] font-bold leading-none ${stat.green ? "text-[#4ade80]" : "text-amber-400"}`}
-                >
-                  {stat.val}
-                </span>
-                <span className="mt-1 text-[11px] uppercase tracking-[0.15em] text-white/40">
-                  {stat.label}
-                </span>
-              </div>
+          <ol className="mt-10 grid gap-x-14 border-t border-gx sm:mt-14 lg:grid-cols-2">
+            {modules.map((mod) => (
+              <li key={mod.num} className="flex items-start gap-6 border-b border-line py-7">
+                <span className="w-10 shrink-0 text-[24px] font-bold leading-[1.3] tabular-nums text-gx">{mod.num}</span>
+                <div>
+                  <h3 className="text-[17px] font-bold leading-[1.55]">{mod.title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.9] text-body">{mod.desc}</p>
+                </div>
+              </li>
             ))}
-          </motion.div>
+          </ol>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════
-          OVERVIEW
-      ══════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-          <Starry />
-        </div>
-
-        {/* Ambient glow */}
-        <div
-          className="absolute pointer-events-none"
-          style={{
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: "70vw",
-            height: "70vw",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(74,222,128,0.05) 0%, transparent 65%)",
-          }}
+      {/* Subsidy */}
+      <section className="wrap py-20 sm:py-28">
+        <SectionHead
+          eyebrow={t("gx_training_page.subsidy_eyebrow")}
+          title={<span dangerouslySetInnerHTML={richText(t("gx_training_page.subsidy_title"))} />}
         />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-            {/* Left — text */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-            >
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#4ade80]/70 mb-4">
-                {t("gx_training_page.overview_eyebrow")}
-              </p>
-              <h2
-                className="text-[30px] sm:text-[44px] lg:text-[52px] font-bold text-white uppercase tracking-tight leading-tight mb-8"
-                dangerouslySetInnerHTML={{ __html: richText(t("gx_training_page.overview_title")) }}
-              />
-              <div className="w-12 h-px bg-[#4ade80]/40 mb-8" />
-              <p className="text-[15px] sm:text-[17px] text-white/60 leading-[1.85]">
-                {t("gx_training_page.overview_body")}
-              </p>
-            </motion.div>
-
-            {/* Right — profile card */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
-              className="w-full max-w-sm mx-auto lg:mx-0 lg:ml-auto"
-            >
-              <div className="rounded-[24px] bg-white/[0.04] backdrop-blur-2xl border border-white/10 overflow-hidden shadow-[0_0_80px_rgba(74,222,128,0.06)]">
-                <div className="relative h-72 overflow-hidden">
-                  <img
-                    src={takakoImg}
-                    alt={t("gxSection.card.name")}
-                    className="w-full h-full object-cover object-[center_15%]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#4ade80] bg-black/60 backdrop-blur-md border border-[#4ade80]/25 rounded-full px-3 py-1">
-                      {t("gxSection.card.company")}
-                    </span>
-                  </div>
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:gap-7">
+          {subsidies.map((sub, i) => {
+            const Icon = subsidy_icons[i]
+            return (
+              <article key={sub.title} className="card flex flex-col gap-5 p-7 sm:flex-row sm:gap-7 sm:p-9">
+                <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#e4f2ea] text-gx">
+                  <Icon size={28} strokeWidth={1.6} />
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold leading-[1.45]">{sub.title}</h3>
+                  <p className="mt-3 text-[15px] leading-[1.9] text-body">{sub.desc}</p>
                 </div>
-                <div className="p-6">
-                  <h4 className="text-[17px] font-bold text-white leading-tight mb-1">
-                    {t("gxSection.card.name")}
-                  </h4>
-                  <p className="text-[13px] text-[#4ade80]/80 font-semibold uppercase tracking-wide mb-5">
-                    {t("gxSection.card.subtitle")}
-                  </p>
-                  <div className="h-px w-full bg-gradient-to-r from-white/10 via-[#4ade80]/20 to-white/10 mb-5" />
-                  <p className="text-[11px] text-white/40 font-bold uppercase tracking-[0.15em] mb-3">
-                    {t("gxSection.card.heading")}
-                  </p>
-                  <ul className="flex flex-col gap-2.5">
-                    {[t("gxSection.card.affiliation1"), t("gxSection.card.affiliation2")].map((aff) => (
-                      <li key={aff} className="flex items-start gap-2.5">
-                        <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#4ade80]/50" />
-                        <span className="text-[13px] text-white/60 leading-snug">{aff}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════
-          CURRICULUM BANNER
-      ══════════════════════════════════════════ */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505] to-[#050505]" />
-        {/* Subtle green scan-line */}
-        <div className="absolute inset-0 pointer-events-none"
-          style={{
-            background: "repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(74,222,128,0.025) 40px)",
-          }}
+      {/* Outcomes */}
+      <section className="wrap grid gap-10 pb-20 sm:pb-28 lg:grid-cols-[5fr_7fr] lg:gap-20">
+        <SectionHead
+          eyebrow={t("gx_training_page.outcomes_eyebrow")}
+          title={<span dangerouslySetInnerHTML={richText(t("gx_training_page.outcomes_title"))} />}
+          sub={t("gx_training_page.curriculum_subtitle")}
         />
-
-        <section className="relative z-10 py-20 sm:py-28 lg:py-36">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24">
-            {/* Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="mb-14 sm:mb-20"
-            >
-              <div className="flex items-center gap-4 mb-5">
-                <div className="h-px w-8 bg-[#4ade80]/40" />
-                <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#4ade80]/70">
-                  {t("gx_training_page.curriculum_eyebrow")}
-                </p>
-              </div>
-              <h2
-                className="text-[30px] sm:text-[48px] lg:text-[64px] font-bold text-white uppercase tracking-tight leading-tight mb-4"
-                dangerouslySetInnerHTML={{ __html: richText(t("gx_training_page.curriculum_title")) }}
-              />
-              <p className="text-[13px] sm:text-[15px] text-white/40 uppercase tracking-[0.12em]">
-                {t("gx_training_page.curriculum_subtitle")}
-              </p>
-            </motion.div>
-
-            {/* Module grid — 2 cols on desktop */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {modules.map((mod, i) => (
-                <motion.div
-                  key={mod.num}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, delay: (i % 2) * 0.1, ease: "easeOut" }}
-                  className="group flex items-start gap-5 rounded-[20px] border border-white/[0.07] bg-white/[0.025] backdrop-blur-sm p-6 hover:border-[#4ade80]/25 hover:bg-white/[0.04] transition-all duration-400"
-                >
-                  {/* Number badge */}
-                  <div className="shrink-0 w-12 h-12 rounded-xl border border-[#4ade80]/20 bg-[#4ade80]/[0.05] flex items-center justify-center group-hover:border-[#4ade80]/40 transition-colors duration-400">
-                    <span className="text-[13px] font-bold text-[#4ade80]/70 tabular-nums group-hover:text-[#4ade80] transition-colors duration-400">
-                      {mod.num}
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-[15px] sm:text-[16px] font-bold text-white/90 leading-snug mb-2 group-hover:text-white transition-colors duration-300">
-                      {mod.title}
-                    </h3>
-                    <p className="text-[13px] text-white/45 leading-relaxed group-hover:text-white/60 transition-colors duration-300">
-                      {mod.desc}
-                    </p>
-                  </div>
-
-                  {/* Accent line */}
-                  <div className="absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#4ade80]/0 to-transparent group-hover:via-[#4ade80]/20 transition-all duration-500" />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* ══════════════════════════════════════════
-          SUBSIDY BENEFITS
-      ══════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 lg:py-36">
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
-          <Starry />
-        </div>
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-14 sm:mb-20 text-center"
-          >
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mx-auto mb-6 h-px w-24 bg-gradient-to-r from-transparent via-[#4ade80]/50 to-transparent origin-center"
-            />
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#4ade80]/70 mb-4">
-              {t("gx_training_page.subsidy_eyebrow")}
-            </p>
-            <h2
-              className="text-[30px] sm:text-[48px] lg:text-[60px] font-bold text-white uppercase tracking-tight leading-tight"
-              dangerouslySetInnerHTML={{ __html: richText(t("gx_training_page.subsidy_title")) }}
-            />
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-[#4ade80]/50 to-transparent origin-center"
-            />
-          </motion.div>
-
-          {/* 4-card grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {subsidies.map((sub, i) => {
-              const Icon = subsidy_icons[i]
-              return (
-                <motion.div
-                  key={sub.title}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1, ease: "easeOut" }}
-                  className="group relative rounded-[24px] border border-white/10 bg-white/[0.025] backdrop-blur-xl p-8 hover:border-[#4ade80]/30 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden"
-                >
-                  {/* Glow on hover */}
-                  <div className="absolute inset-0 rounded-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{ background: "radial-gradient(circle at 30% 30%, rgba(74,222,128,0.06) 0%, transparent 70%)" }}
-                  />
-
-                  <div className="relative z-10">
-                    {/* Icon */}
-                    <div className="w-12 h-12 rounded-xl border border-[#4ade80]/20 bg-[#4ade80]/[0.06] flex items-center justify-center mb-6 group-hover:border-[#4ade80]/40 transition-colors duration-400">
-                      <Icon size={22} className="text-[#4ade80]/70 group-hover:text-[#4ade80] transition-colors duration-400" strokeWidth={1.5} />
-                    </div>
-
-                    <h3 className="text-[20px] sm:text-[22px] font-bold text-white mb-3 leading-tight">
-                      {sub.title}
-                    </h3>
-
-                    <div className="h-px w-8 bg-gradient-to-r from-[#4ade80]/40 to-transparent mb-4" />
-
-                    <p className="text-[14px] text-white/55 leading-relaxed group-hover:text-white/70 transition-colors duration-400">
-                      {sub.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </div>
-        </div>
+        <ol className="border-t border-gx">
+          {outcomes.map((outcome, i) => (
+            <li key={outcome} className="flex items-start gap-6 border-b border-line py-5">
+              <span className="shrink-0 font-bold leading-[1.9] tabular-nums text-gx">{String(i + 1).padStart(2, "0")}</span>
+              <p className="text-base leading-[1.9]">{outcome}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* ══════════════════════════════════════════
-          TRAINING OUTCOMES
-      ══════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-
-            {/* Left — header */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              className="lg:sticky lg:top-32"
-            >
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-400/70 mb-4">
-                {t("gx_training_page.outcomes_eyebrow")}
-              </p>
-              <h2
-                className="text-[30px] sm:text-[44px] lg:text-[56px] font-bold text-white uppercase tracking-tight leading-tight"
-                dangerouslySetInnerHTML={{ __html: richText(t("gx_training_page.outcomes_title")) }}
-              />
-              <div className="mt-8 w-full max-w-xs">
-                <div className="h-px bg-gradient-to-r from-amber-400/30 to-transparent mb-3" />
-                <p className="text-[12px] text-white/30 uppercase tracking-[0.15em]">
-                  {t("gx_training_page.curriculum_subtitle")}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Right — outcome list */}
-            <div className="flex flex-col gap-5">
-              {outcomes.map((outcome, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
-                  className="group flex items-start gap-5 rounded-[16px] border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6 hover:border-amber-400/20 hover:bg-white/[0.035] transition-all duration-400"
-                >
-                  {/* Index */}
-                  <span className="shrink-0 mt-0.5 text-[13px] font-bold tabular-nums text-amber-400/50 w-7 group-hover:text-amber-400/80 transition-colors duration-300">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {/* Divider */}
-                  <div className="shrink-0 mt-2 w-px h-4 bg-amber-400/20 group-hover:bg-amber-400/40 transition-colors duration-300" />
-                  {/* Text */}
-                  <p className="text-[14px] sm:text-[15px] text-white/65 leading-relaxed group-hover:text-white/85 transition-colors duration-300">
-                    {outcome}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          CTA BLOCK
-      ══════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 lg:py-36 overflow-hidden">
-        {/* Background texture */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(74,222,128,0.07) 0%, transparent 70%)",
-          }}
-        />
-        <div className="absolute inset-0 border-t border-b border-[#4ade80]/[0.06]" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-24 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#4ade80]/25 bg-[#4ade80]/[0.05] text-[11px] font-bold uppercase tracking-[0.25em] text-[#4ade80]/80 mb-8">
-              <Leaf size={11} strokeWidth={2.5} />
+      {/* Call to action */}
+      <section className="bg-gx text-white">
+        <div className="wrap flex flex-col items-start justify-between gap-9 py-16 sm:py-20 lg:flex-row lg:items-center">
+          <div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-bold text-gx">
+              <Leaf size={14} strokeWidth={2.2} />
               {t("gx_training_page.badge")}
             </span>
-
-            <h2 className="text-[30px] sm:text-[48px] lg:text-[64px] font-bold text-white uppercase tracking-tight leading-tight mb-5">
-              {t("gxSection.panel3Title")}
-            </h2>
-            <p className="text-[15px] sm:text-[17px] text-white/45 max-w-xl mx-auto leading-relaxed mb-12">
-              {t("gxSection.panel3Sub")}
-            </p>
-
-            <motion.button
-              onClick={() => onNavigate("contact-us")}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="
-                group inline-flex items-center gap-3
-                px-8 py-4 sm:px-12 sm:py-5
-                rounded-full border border-[#4ade80]/40 bg-[#4ade80]/[0.08]
-                backdrop-blur-md
-                text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.15em] text-[#4ade80]
-                hover:bg-[#4ade80]/[0.15] hover:border-[#4ade80]/60
-                transition-all duration-300
-              "
-            >
-              {t("contactSection.contact.ctaButton")}
-              <svg
-                width="14" height="14" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" strokeWidth="2.5"
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              >
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-            </motion.button>
-          </motion.div>
+            <h2 className="t-title">{t("gxSection.panel3Title")}</h2>
+            <p className="mt-4 max-w-2xl text-base leading-[1.9]">{t("gxSection.panel3Sub")}</p>
+          </div>
+          <button onClick={() => onNavigate("contact-us")} className="btn group shrink-0 !bg-white !text-gx hover:!bg-[#e2f1e8]">
+            {t("contactSection.contact.ctaButton")}
+            <ArrowUpRight size={18} strokeWidth={2.4} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
         </div>
       </section>
-
     </div>
   )
 }

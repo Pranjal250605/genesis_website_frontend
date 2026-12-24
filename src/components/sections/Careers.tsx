@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
   Upload,
@@ -11,9 +11,8 @@ import {
   ArrowUpRight,
   AlertCircle,
 } from "lucide-react";
-import Starry from "@/components/ui/Starry";
+import { PageHero } from "@/components/ui/kit";
 import { supabase } from "@/lib/supabase";
-import { useIsMobile } from "@/lib/useIsMobile";
 
 /* ───────────────────── Types ───────────────────── */
 
@@ -39,8 +38,6 @@ interface CareersProps {
 
 export default function Careers(_props: CareersProps = {}) {
   const { t } = useTranslation();
-  const isMobile = useIsMobile();
-  const heroRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState<FormData>({
@@ -53,16 +50,6 @@ export default function Careers(_props: CareersProps = {}) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-
-  /* Hero parallax */
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(heroProgress, [0, 1], [0, 200]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.5], [1, 0]);
-  const heroScale = useTransform(heroProgress, [0, 1], [1, 0.9]);
-  const smoothHeroY = useSpring(heroY, { stiffness: 50, damping: 20 });
 
   /* ── Validation ── */
   const validate = (): boolean => {
@@ -155,7 +142,7 @@ export default function Careers(_props: CareersProps = {}) {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#050505]">
+    <div className="relative bg-white">
       {/* Hidden file input — placed at root level to avoid overflow/z-index issues */}
       <input
         ref={fileInputRef}
@@ -166,85 +153,20 @@ export default function Careers(_props: CareersProps = {}) {
         id="cv-upload-input"
       />
 
-      {/* Starry background */}
-      <Starry />
+      <PageHero
+        eyebrow={t("careers_page.hero_eyebrow")}
+        title={
+          <span
+            className="[&_span]:text-brand"
+            dangerouslySetInnerHTML={{
+              __html: t("careers_page.hero_title", { interpolation: { escapeValue: false } }),
+            }}
+          />
+        }
+        sub={t("careers_page.hero_subtitle")}
+      />
 
-      {/* Ambient light */}
-      {!isMobile && (
-        <motion.div
-          animate={{
-            opacity: [0.08, 0.15, 0.08],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="fixed top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-amber-400/10 blur-[120px] pointer-events-none"
-          style={{ zIndex: 1 }}
-        />
-      )}
-
-      <div className="relative z-10">
-        {/* ═══════════════════════════════════════════
-            HERO
-        ═══════════════════════════════════════════ */}
-        <section
-          ref={heroRef}
-          className="relative min-h-[70vh] flex flex-col items-center justify-center px-4 sm:px-8 lg:px-16 text-center pt-24 sm:pt-32 pb-16"
-        >
-          <motion.div
-            style={isMobile ? undefined : { y: smoothHeroY, opacity: heroOpacity, scale: heroScale }}
-            className="max-w-4xl"
-          >
-            {/* Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="flex items-center justify-center gap-4 mb-10"
-            >
-              <div className="h-px w-16 bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
-              <span className="text-amber-400/70 text-[11px] font-medium uppercase tracking-[0.4em]">
-                {t("careers_page.hero_eyebrow")}
-              </span>
-              <div className="h-px w-16 bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
-            </motion.div>
-
-            {/* Main title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[32px] sm:text-[48px] lg:text-[80px] font-bold tracking-tight leading-[0.95] mb-8"
-            >
-              <span
-                className="text-white"
-                dangerouslySetInnerHTML={{
-                  __html: t("careers_page.hero_title", {
-                    interpolation: { escapeValue: false },
-                  }),
-                }}
-              />
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
-              className="text-[18px] lg:text-[20px] text-white/50 leading-relaxed max-w-2xl mx-auto"
-            >
-              {t("careers_page.hero_subtitle")}
-            </motion.p>
-          </motion.div>
-        </section>
-
-        {/* ═══════════════════════════════════════════
-            CV SUBMISSION FORM
-        ═══════════════════════════════════════════ */}
-        <section className="relative max-w-[720px] mx-auto px-5 sm:px-8 lg:px-16 pb-24 sm:pb-40">
+      <section className="mx-auto w-full max-w-[820px] px-5 pb-24 pt-12 sm:px-8 sm:pb-32">
           <AnimatePresence mode="wait">
             {submitted ? (
               /* ── Success Message ── */
@@ -253,26 +175,24 @@ export default function Careers(_props: CareersProps = {}) {
                 initial={{ opacity: 0, scale: 0.9, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-[32px] border border-white/10 bg-gradient-to-br from-white/[0.04] to-white/[0.01] backdrop-blur-xl overflow-hidden"
+                className="rounded-[28px] bg-mist sm:rounded-[36px]"
               >
-                {/* Ambient glow */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] bg-amber-400/[0.06] blur-[100px] rounded-full pointer-events-none" />
 
-                <div className="relative z-10 py-20 px-8 lg:px-14 text-center">
+                <div className="py-20 px-8 lg:px-14 text-center">
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-20 h-20 rounded-full border border-amber-400/30 bg-amber-400/[0.08] flex items-center justify-center mx-auto mb-8"
+                    className="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-8"
                   >
-                    <CheckCircle2 size={36} className="text-amber-400" />
+                    <CheckCircle2 size={36} className="text-navy" />
                   </motion.div>
 
                   <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5, duration: 0.6 }}
-                    className="text-[18px] lg:text-[20px] text-white/70 leading-relaxed max-w-lg mx-auto"
+                    className="text-[18px] lg:text-[20px] text-ink leading-relaxed max-w-lg mx-auto"
                   >
                     {t("careers_page.confirmation_message")}
                   </motion.p>
@@ -286,21 +206,22 @@ export default function Careers(_props: CareersProps = {}) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-[32px] border border-white/10 bg-white/[0.02] backdrop-blur-xl overflow-hidden"
+                className="rounded-[28px] bg-mist sm:rounded-[36px]"
               >
-                {/* Top glow */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-amber-400/[0.04] blur-[100px] rounded-full pointer-events-none" />
 
-                <form onSubmit={handleSubmit} className="relative z-10 p-5 sm:p-8 lg:p-14">
+                <form onSubmit={handleSubmit} className="p-6 sm:p-12">
                   <div className="space-y-8">
                     {/* Full Name */}
                     <div>
-                      <label className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.2em] text-white/40 mb-3">
-                        <User size={14} className="text-amber-400/60" />
+                      <label htmlFor="careers-fullName" className="field-label">
+                        <User size={14} className="text-navy" />
                         {t("careers_page.form.full_name")}
-                        <span className="text-amber-400">*</span>
+                        <span className="text-[#b3261e]">*</span>
                       </label>
                       <input
+                        id="careers-fullName"
+                        aria-invalid={!!errors.fullName}
+                        aria-describedby={errors.fullName ? "careers-fullName-error" : undefined}
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => {
@@ -308,15 +229,14 @@ export default function Careers(_props: CareersProps = {}) {
                           if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
                         }}
                         placeholder={t("careers_page.form.full_name_placeholder")}
-                        className={`w-full px-6 py-4 rounded-2xl bg-white/[0.03] border ${
-                          errors.fullName ? "border-red-400/50" : "border-white/10"
-                        } text-white text-[16px] placeholder:text-white/20 outline-none transition-all duration-300 focus:border-amber-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_30px_rgba(251,191,36,0.06)]`}
+                        className={`field ${errors.fullName ? "!border-[#b3261e]" : ""}`}
                       />
                       {errors.fullName && (
                         <motion.p
+                          id="careers-fullName-error"
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-red-400/80 text-[13px] mt-2"
+                          className="text-[#b3261e] text-[13px] mt-2"
                         >
                           {errors.fullName}
                         </motion.p>
@@ -325,12 +245,15 @@ export default function Careers(_props: CareersProps = {}) {
 
                     {/* Email */}
                     <div>
-                      <label className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.2em] text-white/40 mb-3">
-                        <Mail size={14} className="text-amber-400/60" />
+                      <label htmlFor="careers-email" className="field-label">
+                        <Mail size={14} className="text-navy" />
                         {t("careers_page.form.email")}
-                        <span className="text-amber-400">*</span>
+                        <span className="text-[#b3261e]">*</span>
                       </label>
                       <input
+                        id="careers-email"
+                        aria-invalid={!!errors.email}
+                        aria-describedby={errors.email ? "careers-email-error" : undefined}
                         type="email"
                         value={formData.email}
                         onChange={(e) => {
@@ -338,15 +261,14 @@ export default function Careers(_props: CareersProps = {}) {
                           if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                         }}
                         placeholder={t("careers_page.form.email_placeholder")}
-                        className={`w-full px-6 py-4 rounded-2xl bg-white/[0.03] border ${
-                          errors.email ? "border-red-400/50" : "border-white/10"
-                        } text-white text-[16px] placeholder:text-white/20 outline-none transition-all duration-300 focus:border-amber-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_30px_rgba(251,191,36,0.06)]`}
+                        className={`field ${errors.email ? "!border-[#b3261e]" : ""}`}
                       />
                       {errors.email && (
                         <motion.p
+                          id="careers-email-error"
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-red-400/80 text-[13px] mt-2"
+                          className="text-[#b3261e] text-[13px] mt-2"
                         >
                           {errors.email}
                         </motion.p>
@@ -355,12 +277,15 @@ export default function Careers(_props: CareersProps = {}) {
 
                     {/* Area of Interest */}
                     <div>
-                      <label className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.2em] text-white/40 mb-3">
-                        <Briefcase size={14} className="text-amber-400/60" />
+                      <label htmlFor="careers-areaOfInterest" className="field-label">
+                        <Briefcase size={14} className="text-navy" />
                         {t("careers_page.form.area_of_interest")}
-                        <span className="text-amber-400">*</span>
+                        <span className="text-[#b3261e]">*</span>
                       </label>
                       <input
+                        id="careers-areaOfInterest"
+                        aria-invalid={!!errors.areaOfInterest}
+                        aria-describedby={errors.areaOfInterest ? "careers-areaOfInterest-error" : undefined}
                         type="text"
                         value={formData.areaOfInterest}
                         onChange={(e) => {
@@ -368,15 +293,14 @@ export default function Careers(_props: CareersProps = {}) {
                           if (errors.areaOfInterest) setErrors((prev) => ({ ...prev, areaOfInterest: undefined }));
                         }}
                         placeholder={t("careers_page.form.area_placeholder")}
-                        className={`w-full px-6 py-4 rounded-2xl bg-white/[0.03] border ${
-                          errors.areaOfInterest ? "border-red-400/50" : "border-white/10"
-                        } text-white text-[16px] placeholder:text-white/20 outline-none transition-all duration-300 focus:border-amber-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_30px_rgba(251,191,36,0.06)]`}
+                        className={`field ${errors.areaOfInterest ? "!border-[#b3261e]" : ""}`}
                       />
                       {errors.areaOfInterest && (
                         <motion.p
+                          id="careers-areaOfInterest-error"
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-red-400/80 text-[13px] mt-2"
+                          className="text-[#b3261e] text-[13px] mt-2"
                         >
                           {errors.areaOfInterest}
                         </motion.p>
@@ -385,26 +309,29 @@ export default function Careers(_props: CareersProps = {}) {
 
                     {/* CV Upload */}
                     <div>
-                      <label className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.2em] text-white/40 mb-3">
-                        <FileText size={14} className="text-amber-400/60" />
+                      <label id="careers-cv-label" htmlFor="careers-cv" className="field-label">
+                        <FileText size={14} className="text-navy" />
                         {t("careers_page.form.cv_upload")}
-                        <span className="text-amber-400">*</span>
+                        <span className="text-[#b3261e]">*</span>
                       </label>
                       <button
+                        id="careers-cv"
+                        aria-labelledby="careers-cv-label careers-cv"
+                        aria-describedby={errors.cv ? "careers-cv-error" : undefined}
                         type="button"
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
                           fileInputRef.current?.click();
                         }}
-                        className={`w-full px-6 py-6 rounded-2xl border border-dashed ${
-                          errors.cv ? "border-red-400/50" : "border-white/15"
-                        } bg-white/[0.02] text-center transition-all duration-300 hover:border-amber-400/30 hover:bg-white/[0.04] group cursor-pointer`}
+                        className={`w-full px-6 py-6 rounded-2xl border border-dashed bg-white ${
+                          errors.cv ? "border-[#b3261e]" : "border-[#93a5b7]"
+                        } text-center transition-all duration-300 hover:border-navy hover:bg-[#f7fafc] group cursor-pointer`}
                       >
                         {formData.cv ? (
                           <div className="flex items-center justify-center gap-3">
-                            <FileText size={20} className="text-amber-400" />
-                            <span className="text-white/70 text-[15px]">
+                            <FileText size={20} className="text-navy" />
+                            <span className="text-ink text-[15px]">
                               {formData.cv.name}
                             </span>
                           </div>
@@ -412,12 +339,12 @@ export default function Careers(_props: CareersProps = {}) {
                           <div className="flex flex-col items-center gap-3">
                             <Upload
                               size={24}
-                              className="text-white/20 transition-colors duration-300 group-hover:text-amber-400/60"
+                              className="text-navy"
                             />
-                            <span className="text-white/30 text-[14px] transition-colors duration-300 group-hover:text-white/50">
+                            <span className="text-ink text-[15px] font-bold">
                               {t("careers_page.form.cv_placeholder")}
                             </span>
-                            <span className="text-white/15 text-[12px]">
+                            <span className="text-muted text-[13px]">
                               PDF, DOC, DOCX
                             </span>
                           </div>
@@ -425,9 +352,10 @@ export default function Careers(_props: CareersProps = {}) {
                       </button>
                       {errors.cv && (
                         <motion.p
+                          id="careers-cv-error"
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-red-400/80 text-[13px] mt-2"
+                          className="text-[#b3261e] text-[13px] mt-2"
                         >
                           {errors.cv}
                         </motion.p>
@@ -437,25 +365,19 @@ export default function Careers(_props: CareersProps = {}) {
 
                   {/* Error feedback */}
                   {submitError && (
-                    <div className="flex items-center gap-3 rounded-xl border border-red-400/20 bg-red-400/[0.04] px-5 py-3 mt-6">
-                      <AlertCircle size={18} className="text-red-400 shrink-0" />
-                      <p className="text-red-300 text-sm">{submitError}</p>
+                    <div className="flex items-center gap-3 rounded-xl border border-[#e2a9a5] bg-[#fdf1f0] px-5 py-3 mt-6">
+                      <AlertCircle size={18} className="text-[#b3261e] shrink-0" />
+                      <p className="text-[#8f1f18] text-sm">{submitError}</p>
                     </div>
                   )}
 
                   {/* Submit button */}
-                  <motion.button
-                    type="submit"
-                    disabled={isSubmitting}
-                    whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                    whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                    className="w-full mt-10 px-10 py-5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold text-[14px] uppercase tracking-wider shadow-[0_0_40px_rgba(251,191,36,0.15)] transition-all duration-500 hover:shadow-[0_0_60px_rgba(251,191,36,0.3)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
-                  >
+                  <button type="submit" disabled={isSubmitting} className="btn group mt-10 w-full !min-h-[60px] !text-base">
                     {isSubmitting ? (
                       <motion.div
                         animate={{ rotate: 360 }}
                         transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full"
+                        className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full"
                       />
                     ) : (
                       <>
@@ -463,13 +385,12 @@ export default function Careers(_props: CareersProps = {}) {
                         <ArrowUpRight size={16} />
                       </>
                     )}
-                  </motion.button>
+                  </button>
                 </form>
               </motion.div>
             )}
           </AnimatePresence>
-        </section>
-      </div>
+      </section>
     </div>
   );
 }

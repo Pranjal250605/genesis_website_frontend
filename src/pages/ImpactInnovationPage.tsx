@@ -7,7 +7,7 @@ interface ImpactInnovationPageProps {
 
 export default function ImpactInnovationPage({ onNavigate: _onNavigate }: ImpactInnovationPageProps) {
   return (
-    <div className="min-h-screen bg-[#050505]">
+    <div className="min-h-screen bg-white">
       <ImpactInnovation />
       <SignatureEvent />
     </div>
